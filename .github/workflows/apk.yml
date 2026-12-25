@@ -1,0 +1,21 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: unzip -o '*.zip'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle assembleDebug
+        working-directory: GlassPlayer
+      - uses: actions/upload-artifact@v6
+        with:
+          name: GlassPlayer
+          path: GlassPlayer/app/build/outputs/apk/debug/app-debug.apk
